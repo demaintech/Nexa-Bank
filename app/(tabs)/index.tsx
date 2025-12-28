@@ -1,98 +1,164 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import AdCarousel from "@/components/home/AdCarousel";
+import Dashboard from "@/components/home/Dashboard";
+import Service from "@/components/home/Service";
+import Transactions from "@/components/home/Transactions";
+import { FontAwesome, Ionicons, MaterialIcons } from "@expo/vector-icons";
+import { Image } from "expo-image";
+import { router } from "expo-router";
+import React from "react";
+import {
+  RefreshControl,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+const HomeScreen = () => {
+  const [refreshing, setRefreshing] = React.useState(false);
 
-export default function HomeScreen() {
+  const onRefresh = React.useCallback(() => {
+    setRefreshing(true);
+    setTimeout(() => {
+      setRefreshing(false);
+    }, 2000);
+  }, []);
+
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <View
+      style={{
+        flex: 1,
+        position: "relative",
+        backgroundColor: "#3A2639",
+      }}
+    >
+      <ScrollView
+        style={{ flex: 1 }}
+        contentContainerStyle={styles.content}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+        }
+      >
+        <SafeAreaView
+          style={{
+            width: "100%",
+            paddingBottom: 30,
+            backgroundColor: "#3A2639",
+          }}
+        >
+          {/* Header Section */}
+          <View style={styles.header}>
+            {/* Left Header */}
+            <View style={styles.leftHeader}>
+              <TouchableOpacity onPress={() => router.push('/profile')}>
+                <View>
+                  <Image
+                    source={require("@/assets/images/avatar.png")}
+                    style={{ width: 30, height: 30 }}
+                  />
+                </View>
+              </TouchableOpacity>
+              <View>
+                <Text style={styles.username}>Hey, Artisan</Text>
+              </View>
+            </View>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+            {/* Right Header */}
+            <View style={styles.rightHeader}>
+              <TouchableOpacity onPress={() => router.push('/support')}>
+                <View>
+                  <MaterialIcons size={25} color="#fff" name="support-agent" />
+                </View>
+              </TouchableOpacity>
+
+              <TouchableOpacity onPress={() => router.push('/scan')}>
+                <View>
+                  <Ionicons size={25} color="#fff" name="scan" />
+                </View>
+              </TouchableOpacity>
+
+              <TouchableOpacity onPress={() => router.push('/notifications')}>
+                <View>
+                  <FontAwesome size={25} color="#fff" name="bell" />
+                </View>
+              </TouchableOpacity>
+            </View>
+          </View>
+
+          {/* Dashboard */}
+          <View style={{ width: "100%" }}>
+            <Dashboard />
+          </View>
+
+  
+        </SafeAreaView>
+
+        <View style={{ backgroundColor: "white", flex: 1 }}>
+          {/* Service */}
+          <View style={{ width: "100%" }}>
+            <Service />
+          </View>
+
+          {/* Transactions */}
+          <View style={{ width: "100%" }}>
+            <Transactions />
+          </View>
+
+           {/* Ad */}
+        <View style={{ width: "100%" }}>
+          <AdCarousel />
+        </View>
+        </View>
+      </ScrollView>
+    </View>
   );
-}
+};
+
+export default HomeScreen;
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+  content: { flexGrow: 1, height: "auto" },
+
+  header: {
+    width: "100%",
+    display: "flex",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    padding: 4,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+
+  leftHeader: {
+    display: "flex",
+    flexDirection: "row",
+    alignItems: "center",
+    paddingLeft: 8,
+    gap: 6,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+
+  username: {
+    color: "white",
+    fontSize: 15,
+  },
+
+  rightHeader: {
+    display: "flex",
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 17,
+    paddingRight: 16,
+  },
+
+  headerIcons: {
+    width: 40,
+    height: 40,
+    borderRadius: 100,
+    backgroundColor: "#F2D9EE",
+    justifyContent: "center",
+    alignItems: "center",
   },
 });
