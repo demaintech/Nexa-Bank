@@ -1,20 +1,23 @@
 import { Ionicons } from '@expo/vector-icons';
+import * as ImagePicker from 'expo-image-picker';
 import { router } from 'expo-router';
 import React, { useState } from 'react';
 import {
-    Alert,
-    KeyboardAvoidingView,
-    Platform,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  Alert,
+  Image,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 const EditProfileInformation = () => {
+  const [image, setImage] = useState<string | null>(null);
   const [form, setForm] = useState({
     fullName: 'Alex Williams',
     email: 'alex.williams@example.com',
@@ -37,6 +40,19 @@ const EditProfileInformation = () => {
     }, 500);
   };
 
+  const pickImage = async () => {
+    const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ImagePicker.MediaTypeOptions.Images,
+      allowsEditing: true,
+      aspect: [1, 1],
+      quality: 1,
+    });
+
+    if (!result.canceled) {
+      setImage(result.assets[0].uri);
+    }
+  };
+
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
@@ -55,8 +71,12 @@ const EditProfileInformation = () => {
           {/* Avatar Section */}
           <View style={styles.avatarSection}>
             <View style={styles.avatarContainer}>
-              <Text style={styles.avatarText}>AW</Text>
-              <TouchableOpacity style={styles.cameraButton}>
+              {image ? (
+                <Image source={{ uri: image }} style={styles.avatarImage} />
+              ) : (
+                <Text style={styles.avatarText}>AW</Text>
+              )}
+              <TouchableOpacity style={styles.cameraButton} onPress={pickImage}>
                 <Ionicons name="camera" size={20} color="#fff" />
               </TouchableOpacity>
             </View>
@@ -160,6 +180,7 @@ const styles = StyleSheet.create({
   avatarSection: { alignItems: 'center', marginBottom: 30 },
   avatarContainer: { width: 100, height: 100, borderRadius: 50, backgroundColor: '#3A2639', justifyContent: 'center', alignItems: 'center', marginBottom: 12, position: 'relative' },
   avatarText: { fontSize: 36, fontWeight: 'bold', color: '#fff' },
+  avatarImage: { width: 100, height: 100, borderRadius: 50 },
   cameraButton: { position: 'absolute', bottom: 0, right: 0, backgroundColor: '#27AE60', width: 32, height: 32, borderRadius: 16, justifyContent: 'center', alignItems: 'center', borderWidth: 2, borderColor: '#fff' },
   changePhotoText: { color: '#3A2639', fontSize: 14, fontWeight: '600' },
   formSection: { gap: 20 },

@@ -10,6 +10,7 @@ const LANGUAGES = [
   { id: 'ha', name: 'Hausa', nativeName: 'Harshen Hausa' },
   { id: 'ig', name: 'Igbo', nativeName: 'Asụsụ Igbo' },
   { id: 'yo', name: 'Yoruba', nativeName: 'Èdè Yorùbá' },
+  { id: 'pcm', name: 'Pidgin English', nativeName: 'Naija Pidgin' },
 ];
 
 const LanguageScreen = () => {
