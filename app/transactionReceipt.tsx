@@ -142,7 +142,7 @@ const styles = StyleSheet.create({
   closeButton: { padding: 8, borderRadius: 20, backgroundColor: '#F7F9F9' },
   headerTitle: { fontSize: 18, fontWeight: 'bold', color: '#3A2639' },
   scrollContent: { padding: 20, paddingBottom: 100 },
-  receiptContainer: { backgroundColor: '#fff', borderRadius: 24, padding: 24, shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 8, elevation: 3 },
+  receiptContainer: { backgroundColor: '#fff', borderRadius: 10, padding: 24, shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 8, elevation: 3 },
   receiptHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', marginBottom: 24, gap: 8 },
   logoContainer: { width: 32, height: 32, borderRadius: 8, backgroundColor: '#3A2639', justifyContent: 'center', alignItems: 'center' },
   appName: { fontSize: 20, fontWeight: 'bold', color: '#3A2639' },

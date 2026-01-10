@@ -27,6 +27,18 @@ const services = [
     icon: "bolt",
     path: "/electricitySubscription",
   },
+
+  {
+    name: "Betting",
+    icon: "soccer-ball-o",
+    path: "/betting",
+  },
+
+  {
+    name: "Referrals",
+    icon: "gift",
+    path: "/referrals",
+  },
 ];
 
 const Service = () => {
@@ -66,9 +78,14 @@ const style = StyleSheet.create({
     marginHorizontal: "auto",
     flexWrap: "wrap",
     flexDirection: 'row',
-    justifyContent: "center",
+    justifyContent: "flex-start",
     alignItems: "center",
     gap: 18,
+    borderWidth: 1,
+    borderColor: "#FFF",
+    borderRadius: 10,
+    padding: 10,
+    
   },
 
   moneyServiceContainer: {

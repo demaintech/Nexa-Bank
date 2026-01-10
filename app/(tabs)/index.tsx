@@ -149,7 +149,7 @@ const styles = StyleSheet.create({
     display: "flex",
     flexDirection: "row",
     alignItems: "center",
-    gap: 17,
+    gap: 12,
     paddingRight: 16,
   },
 

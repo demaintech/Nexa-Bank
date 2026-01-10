@@ -34,6 +34,7 @@ const styles = StyleSheet.create({
   carouselContainer: {
     height: 150, // Adjust height as needed
     marginTop: 20,
+    marginBottom: 30,
   },
   scrollViewContent: {
     alignItems: 'center',

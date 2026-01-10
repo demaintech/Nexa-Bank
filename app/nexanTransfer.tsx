@@ -1,17 +1,17 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
-    FlatList,
-    KeyboardAvoidingView,
-    Modal,
-    Platform,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  FlatList,
+  KeyboardAvoidingView,
+  Modal,
+  Platform,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -89,7 +89,9 @@ const NexanTransfer = () => {
           <Ionicons name="arrow-back" size={24} color="#3A2639" />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Nexan Transfer</Text>
-        <View style={{ width: 24 }} />
+        <TouchableOpacity onPress={() => router.push('/nexadrop')}>
+          <MaterialCommunityIcons name="radar" size={24} color="#3A2639" />
+        </TouchableOpacity>
       </View>
 
       <View style={styles.content}>

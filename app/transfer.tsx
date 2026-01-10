@@ -132,7 +132,7 @@ const styles = StyleSheet.create({
   headerTitle: { fontSize: 18, fontWeight: 'bold', color: '#3A2639' },
   content: { padding: 20 },
   summaryCard: { backgroundColor: '#F2D9EE', padding: 20, borderRadius: 16, alignItems: 'center', marginBottom: 30 },
-  summaryLabel: { color: '#3A2639', marginBottom: 5 },
+  summaryLabel: { color: '#3A2639', marginBottom: 5, fontSize: 15 },
   summaryAmount: { fontSize: 24, fontWeight: 'bold', color: '#3A2639' },
   formGroup: { marginBottom: 20 },
   label: { fontSize: 14, color: '#666', marginBottom: 8, fontWeight: '500' },

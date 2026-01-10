@@ -1,4 +1,5 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
+import { router } from 'expo-router';
 import React from 'react';
 import {
   ScrollView,
@@ -8,8 +9,11 @@ import {
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useLanguage } from '../../context/LanguageContext';
 
 const ProfileScreen = () => {
+  const { i18n } = useLanguage();
+
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.content}>
@@ -18,73 +22,83 @@ const ProfileScreen = () => {
           <View style={styles.profileInfo}>
             <View style={styles.avatar}>
               <Text style={styles.avatarText}>AW</Text>
+              <View style={styles.badgeContainer}>
+                <MaterialCommunityIcons name="medal" size={14} color="#FFD700" />
+              </View>
             </View>
             <View>
               <Text style={styles.name}>Alex Williams</Text>
               <Text style={styles.email}>alex.williams@example.com</Text>
             </View>
           </View>
-          <TouchableOpacity style={styles.editButton}>
+          <TouchableOpacity style={styles.editButton} onPress={() => router.push('/EditProfileInformation')}>
             <Ionicons name="pencil" size={24} color="#3A2639" />
           </TouchableOpacity>
         </View>
 
         {/* Tier Status */}
         <View style={styles.tierCard}>
-          <Text style={styles.tierTitle}>Tier: Basic</Text>
+          <Text style={styles.tierTitle}>{i18n('tier')}: {i18n('basic')}</Text>
           <Text style={styles.tierDescription}>
-            Upgrade to unlock higher transaction limits and more features.
+            {i18n('upgradeDescription')}
           </Text>
-          <TouchableOpacity style={styles.upgradeButton}>
-            <Text style={styles.upgradeButtonText}>Upgrade Tier</Text>
+          <TouchableOpacity style={styles.upgradeButton} onPress={() => router.push('/Tiers')}>
+            <Text style={styles.upgradeButtonText}>{i18n('upgradeTier')}</Text>
           </TouchableOpacity>
         </View>
 
         {/* KYC Status */}
         <View style={styles.kycCard}>
           <View style={styles.kycHeader}>
-            <Text style={styles.kycTitle}>KYC Verification</Text>
+            <Text style={styles.kycTitle}>{i18n('kycVerification')}</Text>
             <View style={styles.kycStatus}>
               <Ionicons name="warning" size={16} color="#F44336" />
-              <Text style={styles.kycStatusText}>Not Verified</Text>
+              <Text style={styles.kycStatusText}>{i18n('notVerified')}</Text>
             </View>
           </View>
           <Text style={styles.kycDescription}>
-            Verify your identity to increase security and access all features.
+            {i18n('verifyDescription')}
           </Text>
           <TouchableOpacity style={styles.verifyButton}>
-            <Text style={styles.verifyButtonText}>Verify Identity</Text>
+            <Text style={styles.verifyButtonText}>{i18n('verifyIdentity')}</Text>
           </TouchableOpacity>
         </View>
 
         {/* Settings */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Settings</Text>
-          <TouchableOpacity style={styles.settingItem}>
+          <Text style={styles.sectionTitle}>{i18n('settings')}</Text>
+          <TouchableOpacity style={styles.settingItem} onPress={() => router.push('/')}>
             <View style={styles.settingLeft}>
               <Ionicons name="notifications-outline" size={24} color="#3A2639" />
-              <Text style={styles.settingText}>Notifications</Text>
+              <Text style={styles.settingText}>{i18n('notifications')}</Text>
             </View>
             <Ionicons name="chevron-forward" size={24} color="#999" />
           </TouchableOpacity>
-          <TouchableOpacity style={styles.settingItem}>
+          <TouchableOpacity style={styles.settingItem} onPress={() => router.push('/Security')}>
             <View style={styles.settingLeft}>
               <Ionicons name="lock-closed-outline" size={24} color="#3A2639" />
-              <Text style={styles.settingText}>Security</Text>
+              <Text style={styles.settingText}>{i18n('security')}</Text>
             </View>
             <Ionicons name="chevron-forward" size={24} color="#999" />
           </TouchableOpacity>
-          <TouchableOpacity style={styles.settingItem}>
+          <TouchableOpacity style={styles.settingItem} onPress={() => router.push('/paymentMethods')}>
             <View style={styles.settingLeft}>
               <Ionicons name="card-outline" size={24} color="#3A2639" />
-              <Text style={styles.settingText}>Payment Methods</Text>
+              <Text style={styles.settingText}>{i18n('paymentMethods')}</Text>
             </View>
             <Ionicons name="chevron-forward" size={24} color="#999" />
           </TouchableOpacity>
-          <TouchableOpacity style={styles.settingItem}>
+          <TouchableOpacity style={styles.settingItem} onPress={() => router.push('/language')}>
             <View style={styles.settingLeft}>
               <Ionicons name="language-outline" size={24} color="#3A2639" />
-              <Text style={styles.settingText}>Language</Text>
+              <Text style={styles.settingText}>{i18n('language')}</Text>
+            </View>
+            <Ionicons name="chevron-forward" size={24} color="#999" />
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.settingItem} onPress={() => router.push('/referrals')}>
+            <View style={styles.settingLeft}>
+              <Ionicons name="gift-outline" size={24} color="#3A2639" />
+              <Text style={styles.settingText}>Refer & Earn</Text>
             </View>
             <Ionicons name="chevron-forward" size={24} color="#999" />
           </TouchableOpacity>
@@ -92,34 +106,34 @@ const ProfileScreen = () => {
 
         {/* Support */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Support</Text>
-          <TouchableOpacity style={styles.settingItem}>
+          <Text style={styles.sectionTitle}>{i18n('support')}</Text>
+          <TouchableOpacity style={styles.settingItem} onPress={() => router.push('/helpCenter')}>
             <View style={styles.settingLeft}>
               <Ionicons name="help-circle-outline" size={24} color="#3A2639" />
-              <Text style={styles.settingText}>Help Center</Text>
+              <Text style={styles.settingText}>{i18n('helpCenter')}</Text>
             </View>
             <Ionicons name="chevron-forward" size={24} color="#999" />
           </TouchableOpacity>
-          <TouchableOpacity style={styles.settingItem}>
+          <TouchableOpacity style={styles.settingItem} onPress={() => router.push('/support')}>
             <View style={styles.settingLeft}>
               <Ionicons name="chatbubble-outline" size={24} color="#3A2639" />
-              <Text style={styles.settingText}>Contact Support</Text>
+              <Text style={styles.settingText}>{i18n('contactSupport')}</Text>
             </View>
             <Ionicons name="chevron-forward" size={24} color="#999" />
           </TouchableOpacity>
-          <TouchableOpacity style={styles.settingItem}>
+          <TouchableOpacity style={styles.settingItem} onPress={() => router.push('/TermsOfService')}>
             <View style={styles.settingLeft}>
               <Ionicons name="document-text-outline" size={24} color="#3A2639" />
-              <Text style={styles.settingText}>Terms of Service</Text>
+              <Text style={styles.settingText}>{i18n('termsOfService')}</Text>
             </View>
             <Ionicons name="chevron-forward" size={24} color="#999" />
           </TouchableOpacity>
         </View>
 
         {/* Logout */}
-        <TouchableOpacity style={styles.logoutButton}>
+        <TouchableOpacity style={styles.logoutButton} onPress={() => router.replace('/login')}>
           <Ionicons name="log-out-outline" size={24} color="#F44336" />
-          <Text style={styles.logoutText}>Logout</Text>
+          <Text style={styles.logoutText}>{i18n('logout')}</Text>
         </TouchableOpacity>
       </ScrollView>
     </SafeAreaView>
@@ -152,6 +166,20 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 16,
+    position: 'relative',
+  },
+  badgeContainer: {
+    position: 'absolute',
+    bottom: -2,
+    right: -2,
+    backgroundColor: '#3A2639',
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 2,
+    borderColor: '#fff',
   },
   avatarText: {
     fontSize: 20,
